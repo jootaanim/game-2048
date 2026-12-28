@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 라이트 모드 — 깔끔한 모던 핀테크 스타일(블루 포인트) -->
+    <color name="ground">#F2F4F6</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_stroke">#E5E8EB</color>
+    <color name="fill">#F1F4F8</color>
+    <color name="fill_strong">#E5EAF0</color>
+    <color name="accent">#3182F6</color>
+    <color name="accent_deep">#1B64DA</color>
+    <color name="accent_soft">#E8F3FF</color>
+    <color name="accent_track">#D6E7FD</color>
+    <color name="accent_border">#BBD6FE</color>
+    <color name="amber">#F59E0B</color>
+    <color name="amber_soft">#FFF4E5</color>
+    <color name="amber_border">#F8CB7E</color>
+    <color name="amber_text">#B45309</color>
+    <color name="danger">#F04452</color>
+    <color name="danger_soft">#FFEEEF</color>
+    <color name="text_primary">#191F28</color>
+    <color name="text_secondary">#4E5968</color>
+    <color name="text_muted">#8B95A1</color>
+    <color name="text_faint">#B0B8C4</color>
+    <color name="disabled">#C4CBD3</color>
+    <color name="divider">#E5E8EB</color>
+    <color name="ripple">#1A191F28</color>
+    <color name="white">#FFFFFF</color>
+    <color name="scrim">#66000000</color>
+
+    <!-- 2048 보드 — 라이트 -->
+    <color name="board_bg">#E9EEF5</color>
+    <color name="board_cell">#F7F9FC</color>
+    <color name="board_frame">#FFFFFF</color>
+    <color name="tile_2_bg">#F7F1E3</color>
+    <color name="tile_2_fg">#1B64DA</color>
+    <color name="tile_4_bg">#CFE9FC</color>
+    <color name="tile_4_fg">#1554A8</color>
+    <color name="tile_8_bg">#8FCBF6</color>
+    <color name="tile_8_fg">#FFFFFF</color>
+    <color name="tile_16_bg">#6BA6FF</color>
+    <color name="tile_16_fg">#FFFFFF</color>
+    <color name="tile_32_bg">#4C95FF</color>
+    <color name="tile_32_fg">#FFFFFF</color>
+    <color name="tile_64_bg">#3182F6</color>
+    <color name="tile_64_fg">#FFFFFF</color>
+    <color name="tile_128_bg">#1B64DA</color>
+    <color name="tile_128_fg">#FFFFFF</color>
+    <color name="tile_256_bg">#154FB4</color>
+    <color name="tile_256_fg">#FFFFFF</color>
+    <color name="tile_512_bg">#103C8C</color>
+    <color name="tile_512_fg">#FFFFFF</color>
+    <color name="tile_1024_bg">#F59E0B</color>
+    <color name="tile_1024_fg">#FFFFFF</color>
+    <color name="tile_2048_bg">#F97316</color>
+    <color name="tile_2048_fg">#FFFFFF</color>
+    <color name="tile_4096_bg">#7C3AED</color>
+    <color name="tile_4096_fg">#FFFFFF</color>
+    <color name="tile_max_bg">#191F28</color>
+    <color name="tile_max_fg">#FFFFFF</color>
+</resources>

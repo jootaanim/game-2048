@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단 2048 — 같은 숫자를 합쳐 2048까지</title>
+<meta name="description" content="초간단 2048: 스와이프와 방향키로 타일을 밀어 같은 숫자를 합치는 2048 퍼즐. 실행 취소 최대 10회, 자동 저장으로 이어하기, 3×3·4×4·5×5 보드, 보드별 최고 기록, 라이트·다크 모드, 10개 언어 지원. 기록은 기기 내부에만 저장됩니다.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#4E5968; --muted:#8B95A1; --accent:#3182F6; --accent-deep:#1B64DA; --accent-soft:#E8F3FF; --amber:#F97316; --amber-soft:#FFF4E5; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 4px 4px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+  .brand img { width:38px; height:38px; border-radius:12px; }
+  header a { color:var(--sub); text-decoration:none; font-size:14px; font-weight:600; }
+  .hero { background:var(--card); border-radius:28px; padding:40px 32px; text-align:center; box-shadow:0 2px 12px rgba(25,31,40,.04); }
+  .hero img.app { width:112px; height:112px; border-radius:28px; box-shadow:0 8px 24px rgba(49,130,246,.25); }
+  .hero h1 { font-size:38px; margin:18px 0 8px; letter-spacing:-.03em; }
+  .hero p { color:var(--sub); font-size:17px; margin:0 auto; max-width:600px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; }
+  .badge { background:var(--ground); color:#4E5968; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .badge.accent { background:var(--accent-soft); color:var(--accent-deep); }
+  .badge.amber { background:var(--amber-soft); color:#B45309; }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 4px 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:22px; padding:22px 22px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  .card .emoji { font-size:24px; }
+  .card h3 { font-size:17px; margin:10px 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--sub); font-size:14px; }
+  .notice { background:var(--card); border-radius:22px; padding:22px; margin-top:12px; font-size:14px; color:var(--sub); }
+  .notice strong { color:var(--text); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .links a { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon-512.png" alt="초간단 2048 아이콘"> 초간단 2048</div>
+    <a href="privacy-policy.html">개인정보처리방침</a>
+  </header>
+
+  <section class="hero">
+    <img class="app" src="icon-512.png" alt="초간단 2048 앱 아이콘">
+    <h1>초간단 2048</h1>
+    <p>스와이프하거나 방향키를 누르면 타일이 밀려요. 같은 숫자 둘을 만나면 하나로 합쳐지고, 합칠 때마다 점수가 쌓여요. 2048을 만들면 계속 이어서 더 높은 타일에 도전할 수 있어요.</p>
+    <div class="badges">
+      <span class="badge accent">스와이프 · 방향키 지원</span>
+      <span class="badge amber">실행 취소 최대 10회</span>
+      <span class="badge">자동 저장 · 이어하기</span>
+      <span class="badge">3×3 · 4×4 · 5×5</span>
+      <span class="badge">10개 언어 지원</span>
+      <span class="badge">무료 · 회원가입 없음</span>
+    </div>
+    <div class="links" style="justify-content:center">
+      <a href="privacy-policy.html">개인정보처리방침 보기</a>
+      <a href="contact.html" style="background:#fff;color:#191F28;border:1px solid #E5E8EB">문의하기</a>
+    </div>
+  </section>
+
+  <h2>주요 기능</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🎮</div>
+      <h3>부드러운 2048 퍼즐</h3>
+      <p>상·하·좌·우 스와이프 제스처와 키보드 방향키(또는 W·A·S·D)로 타일을 움직여요. 합쳐진 타일은 살짝 커졌다 돌아오고, 새 타일은 작게 나타나요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">↩️</div>
+      <h3>실행 취소 최대 10회</h3>
+      <p>한 수를 잘못 두었을 때 바로 되돌릴 수 있어요. 되돌리기는 최대 10번까지 거슬러 갈 수 있고, 남은 횟수를 버튼에 표시해요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💾</div>
+      <h3>자동 저장 · 이어하기</h3>
+      <p>게임을 하다 앱을 닫아도 진행 상태가 자동으로 저장돼요. 다시 열면 그 자리에서 이어서 할 수 있어요. 보드 크기마다 따로 저장됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🏆</div>
+      <h3>2048 달성 · 계속하기</h3>
+      <p>2048 타일을 만들면 축하 카드가 떠요. “계속하기”를 누르면 끝없이 이어서 4096·8192 같은 더 높은 타일에 도전할 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔲</div>
+      <h3>3×3 · 4×4 · 5×5 보드</h3>
+      <p>기본 4×4 외에 더 빡빡한 3×3, 더 넓은 5×5 보드를 고를 수 있어요. 보드 크기를 바꾸면 그 크기의 게임을 이어서 해요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>보드 크기별 기록</h3>
+      <p>보드 크기별 최고 점수, 최고 타일, 플레이 횟수, 2048 클리어 횟수를 기기에 저장해요. 기록은 기록 탭에서 한 번에 지울 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📳</div>
+      <h3>진동 · 소리 피드백</h3>
+      <p>타일이 합쳐질 때 짧은 진동과 부드러운 소리를 냅니다. 설정에서 각각 켜거나 끌 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌙</div>
+      <h3>라이트 · 다크 모드</h3>
+      <p>라이트 모드와 다크 모드 모두 높은 대비와 가독성을 유지해요. 시스템 설정을 따르거나 직접 고를 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>10개 언어 지원</h3>
+      <p>한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어를 지원해요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">✉️</div>
+      <h3>문의하기 · 앱 정보</h3>
+      <p>헤더의 i 버튼이나 설정에서 문의하기 화면을 열어 운영자·이메일·문의 페이지를 확인할 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔒</div>
+      <h3>내 기기에만 저장</h3>
+      <p>게임 진행 상태와 기록·설정은 서버로 전송하지 않고 기기 내부에만 보관합니다. 계정도 로그인도 필요 없어요.</p>
+    </div>
+  </div>
+
+  <h2>알려 두실 점</h2>
+  <div class="notice">
+    <p style="margin:0 0 8px"><strong>광고 안내.</strong> 앱 하단에는 Google AdMob 배너 광고가 게재되며, 광고 맞춤설정에 광고 ID가 사용될 수 있습니다. 자세한 내용은 <a href="privacy-policy.html">개인정보처리방침</a>에서 확인하세요.</p>
+    <p style="margin:0 0 8px"><strong>기기 내부 저장.</strong> 게임 진행 상태·기록·설정은 이용자의 기기(SharedPreferences)에만 저장됩니다. 기록 화면의 초기화나 앱 삭제로 지울 수 있습니다.</p>
+    <p style="margin:0 0 8px"><strong>문의.</strong> 운영자 psdus · <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a> · <a href="contact.html">문의 페이지</a></p>
+  </div>
+
+  <footer>
+    © 2026 초간단 2048 · <a href="privacy-policy.html">개인정보처리방침</a> · <a href="contact.html">문의하기</a>
+  </footer>
+</div>
+</body>
+</html>
