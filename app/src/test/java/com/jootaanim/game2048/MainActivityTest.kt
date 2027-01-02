@@ -575,9 +575,13 @@ class MainActivityTest {
     // ───────────── 문의하기 · 앱 정보 ─────────────
 
     @Test
-    fun infoScreen_opensFromHeader_showsContactCopyEmailAndLinks() {
+    fun infoScreen_opensFromSettingsRow_showsContactCopyEmailAndLinks() {
         val act = launch()
-        clickTag(act, "btn_info")
+        // 헤더의 i 버튼은 제거 — 문의하기·앱 정보는 설정 탭의 행에서 연다.
+        assertNull("헤더 i 버튼 없음", findTag(act.window.decorView, "btn_info"))
+        clickTag(act, "tab_settings")
+        assertNull("설정 헤더 i 버튼 없음", findTag(act.window.decorView, "btn_info"))
+        clickTag(act, "btn_info_row")
         assertNotNull(findTag(act.window.decorView, "info_screen"))
         assertEquals("문의하기 · 앱 정보", textOf(act, "info_title"))
         assertEquals("psdus", textOf(act, "info_operator"))
@@ -607,9 +611,9 @@ class MainActivityTest {
         assertNotNull(privacy)
         assertEquals("https://jootaanim.github.io/game-2048/privacy-policy.html", privacy.dataString)
 
-        // 뒤로 버튼 → 게임 화면 복귀
+        // 뒤로 버튼 → 설정 화면 복귀
         clickTag(act, "btn_info_back")
-        assertNotNull(findTag(act.window.decorView, "game_screen"))
+        assertNotNull(findTag(act.window.decorView, "settings_screen"))
         assertFalse(act.infoOpen)
         assertEquals("https://jootaanim.github.io/game-2048/contact.html", getStringFrom(act, R.string.contact_url))
         assertEquals("https://jootaanim.github.io/game-2048/privacy-policy.html", getStringFrom(act, R.string.privacy_policy_url))
@@ -618,19 +622,30 @@ class MainActivityTest {
     private fun getStringFrom(act: MainActivity, id: Int): String = act.getString(id)
 
     @Test
-    fun infoScreen_opensFromEveryTabAndSettings_andHardwareBackCloses() {
+    fun infoScreen_onlyOpensFromSettingsRow_andNoInfoButtonInAnyHeader() {
         val act = launch()
+        // 모든 탭 헤더에 i 버튼이 없다
         for (tabTag in listOf("tab_game", "tab_records", "tab_settings")) {
             clickTag(act, tabTag)
-            clickTag(act, "btn_info")
-            assertNotNull("info from $tabTag", findTag(act.window.decorView, "info_screen"))
-            act.onBackPressedDispatcher.onBackPressed()
-            idle()
-            assertFalse(act.infoOpen)
-            assertTrue("returns to $tabTag", hasTag(act, tabTag))
+            assertNull("$tabTag: 헤더 i 버튼 없음", findTag(act.window.decorView, "btn_info"))
+            val header = requireTag(act, "header_row") as ViewGroup
+            val headerTexts = ArrayList<String>()
+            collectTexts(header, headerTexts)
+            assertFalse("$tabTag: 헤더에 i 라벨 없음", headerTexts.contains("i"))
+            // 헤더에는 제목만 있고 클릭 가능한 버튼(i·문의 등)이 없다
+            assertEquals("$tabTag: 헤더 자식은 제목 하나", 1, header.childCount)
+            assertFalse("$tabTag: 헤더 버튼 없음", header.getChildAt(0).isClickable)
+            assertFalse("$tabTag: 헤더에 문의 버튼 없음", headerTexts.any { it.contains("문의") })
         }
-        // 설정의 문의하기·개인정보처리방침 행
+        // 설정 탭의 문의하기 행으로 열고, 하드웨어 뒤로가기로 닫는다
         clickTag(act, "tab_settings")
+        clickTag(act, "btn_info_row")
+        assertNotNull(findTag(act.window.decorView, "info_screen"))
+        act.onBackPressedDispatcher.onBackPressed()
+        idle()
+        assertFalse(act.infoOpen)
+        assertNotNull("returns to settings", findTag(act.window.decorView, "settings_screen"))
+        // 설정의 문의하기·개인정보처리방침 행
         clickTag(act, "btn_info_row")
         assertNotNull(findTag(act.window.decorView, "info_screen"))
         clickTag(act, "btn_info_back")
@@ -757,7 +772,7 @@ class MainActivityTest {
         clickTag(act, "tab_settings")
         layoutAt(act)
         assertTrue(boundsIn(root, pageHost).bottom <= boundsIn(root, tabBar).top)
-        clickTag(act, "btn_info")
+        clickTag(act, "btn_info_row")
         layoutAt(act)
         assertTrue(boundsIn(root, pageHost).bottom <= boundsIn(root, tabBar).top)
     }

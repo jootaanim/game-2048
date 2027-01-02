@@ -24,7 +24,7 @@
 - **기록 탭**: 보드 크기별 최고 점수, 최고 타일, 플레이 횟수, 2048 클리어 횟수(로컬 저장), 기록 초기화
 - **설정 탭**: 맨 위 **`앱 공유하기`**·**`개발자의 다른 앱 보기`** 카드, 화면 테마(시스템/라이트/다크), 보드 크기(3×3·4×4·5×5), 진동·소리, 앱 언어, 문의하기 · 앱 정보
 - **공유 · 개발자 앱(v1.0.2, Rule 14)**: 설정 탭 제일 위 카드의 `앱 공유하기`는 `Intent.ACTION_SEND`(`text/plain`) 시스템 공유 시트로 앱 이름·간단 소개·`https://play.google.com/store/apps/details?id=com.jootaanim.game2048`를 공유하고, `개발자의 다른 앱 보기`는 `Intent.ACTION_VIEW`로 `https://jootaanim.github.io/`를 엽니다. 두 버튼 모두 `ActivityNotFoundException`을 안전하게 처리하며 10개 언어 문자열을 제공합니다. **인앱 결제·유료 기능 없음(무료 + AdMob 광고 전용)**.
-- **문의하기 · 앱 정보**: 헤더 우측 `i` 버튼·설정에서 열기. 운영자 `psdus`, 이메일 `psdus0331@gmail.com` 열기/복사, `contact.html`·`privacy-policy.html` 링크
+- **문의하기 · 앱 정보**: 설정 탭의 `문의하기 · 앱 정보` 행에서 열기(헤더 `i` 버튼 없음). 운영자 `psdus`, 이메일 `psdus0331@gmail.com` 열기/복사, `contact.html`·`privacy-policy.html` 링크
 
 ## 구조
 
