@@ -292,125 +292,52 @@ add("info_local_notice",
     "Tiến trình chơi, kỷ lục và cài đặt chỉ lưu trên thiết bị này và không bao giờ gửi lên máy chủ.")
 
 
-# ── 인앱 결제: 광고 제거 (remove_ads, 1회성 비소모성 · v1.0.1) ────────────────
-add("remove_ads_title",
-    "Remove ads", "광고 제거", "広告を削除", "移除廣告", "Quitar anuncios",
-    "Remover anúncios", "Werbung entfernen", "Supprimer les publicités", "Hapus iklan", "Xóa quảng cáo")
-add("remove_ads_sub",
-    "One purchase removes ads permanently for this Google account. If you reinstall the app, use Restore purchase to bring it back.",
-    "한 번 결제하면 이 Google 계정에서 광고가 영구히 사라져요. 앱을 다시 설치해도 구매 복원으로 되살릴 수 있어요.",
-    "1回の購入で、この Google アカウントの広告が永久に非表示になります。アプリを再インストールしても「購入を復元」で戻せます。",
-    "一次購買即可讓這個 Google 帳戶永久不再顯示廣告。重新安裝應用程式後，也可用「還原購買」找回。",
-    "Con una sola compra los anuncios desaparecen para siempre en esta cuenta de Google. Si reinstalas la app, usa Restaurar compra para recuperarla.",
-    "Uma única compra remove os anúncios para sempre nesta conta Google. Se reinstalar o app, use Restaurar compra para recuperá-la.",
-    "Ein einmaliger Kauf entfernt die Werbung für dieses Google-Konto dauerhaft. Bei einer Neuinstallation kannst du sie mit „Kauf wiederherstellen“ zurückholen.",
-    "Un seul achat supprime définitivement les publicités pour ce compte Google. Si vous réinstallez l'application, utilisez Restaurer l'achat pour les retrouver.",
-    "Satu kali pembelian menghapus iklan secara permanen untuk akun Google ini. Jika Anda menginstal ulang aplikasi, gunakan Pulihkan pembelian untuk mengembalikannya.",
-    "Chỉ cần mua một lần là quảng cáo biến mất vĩnh viễn cho tài khoản Google này. Nếu cài lại ứng dụng, hãy dùng Khôi phục giao dịch mua để lấy lại.")
-add("remove_ads_button",
-    "Remove ads · %1$s", "광고 제거 · %1$s", "広告を削除 · %1$s", "移除廣告 · %1$s", "Quitar anuncios · %1$s",
-    "Remover anúncios · %1$s", "Werbung entfernen · %1$s", "Supprimer les publicités · %1$s", "Hapus iklan · %1$s", "Xóa quảng cáo · %1$s")
-add("remove_ads_done_badge",
-    "Ads removed ✓", "광고 제거 완료 ✓", "広告削除完了 ✓", "廣告已移除 ✓", "Anuncios quitados ✓",
-    "Anúncios removidos ✓", "Werbung entfernt ✓", "Publicités supprimées ✓", "Iklan dihapus ✓", "Đã xóa quảng cáo ✓")
-add("remove_ads_done_sub",
-    "Ads are no longer shown.", "광고가 더 이상 표시되지 않아요.", "広告は表示されなくなりました。", "廣告將不再顯示。",
-    "Los anuncios ya no se muestran.", "Os anúncios não são mais exibidos.", "Es werden keine Anzeigen mehr angezeigt.",
-    "Les publicités ne s'affichent plus.", "Iklan tidak lagi ditampilkan.", "Quảng cáo không còn hiển thị nữa.")
-add("remove_ads_restore",
-    "Restore purchase", "구매 복원", "購入を復元", "還原購買", "Restaurar compra",
-    "Restaurar compra", "Kauf wiederherstellen", "Restaurer l'achat", "Pulihkan pembelian", "Khôi phục giao dịch mua")
-add("remove_ads_play_note",
-    "Payment is processed through Google Play.", "결제는 Google Play 스토어를 통해 진행돼요.",
-    "お支払いは Google Play で処理されます。", "付款由 Google Play 處理。",
-    "El pago se procesa a través de Google Play.", "O pagamento é processado pelo Google Play.",
-    "Die Zahlung wird über Google Play abgewickelt.", "Le paiement est traité par Google Play.",
-    "Pembayaran diproses melalui Google Play.", "Thanh toán được xử lý qua Google Play.")
-add("remove_ads_status_connecting",
-    "Connecting to Google Play…", "Google Play 스토어에 연결하는 중…", "Google Play に接続中…", "正在連線至 Google Play…",
-    "Conectando con Google Play…", "Conectando ao Google Play…", "Verbindung zu Google Play wird hergestellt…",
-    "Connexion à Google Play…", "Menghubungkan ke Google Play…", "Đang kết nối Google Play…")
-add("remove_ads_status_connected",
-    "Connected to Google Play.", "Google Play 스토어에 연결됐어요.", "Google Play に接続しました。", "已連線至 Google Play。",
-    "Conectado a Google Play.", "Conectado ao Google Play.", "Mit Google Play verbunden.",
-    "Connecté à Google Play.", "Terhubung ke Google Play.", "Đã kết nối Google Play.")
-add("remove_ads_status_unavailable",
-    "Google Play is not available right now. Please try again shortly.",
-    "Google Play 스토어에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.",
-    "現在 Google Play に接続できません。しばらくしてから再度お試しください。",
-    "目前無法連線至 Google Play，請稍後再試。",
-    "Google Play no está disponible ahora. Inténtalo de nuevo en un momento.",
-    "O Google Play não está disponível agora. Tente novamente em instantes.",
-    "Google Play ist gerade nicht verfügbar. Bitte versuche es gleich noch einmal.",
-    "Google Play n'est pas disponible pour le moment. Réessayez dans un instant.",
-    "Google Play tidak tersedia saat ini. Silakan coba lagi sebentar lagi.",
-    "Google Play hiện không khả dụng. Vui lòng thử lại sau giây lát.")
-add("remove_ads_status_product_unavailable",
-    "The remove-ads item could not be loaded. Please try again shortly.",
-    "지금은 광고 제거 상품을 불러올 수 없어요. 잠시 후 다시 시도해 주세요.",
-    "現在、広告削除の商品を読み込めません。しばらくしてから再度お試しください。",
-    "目前無法載入移除廣告商品，請稍後再試。",
-    "No se pudo cargar el producto para quitar anuncios. Inténtalo de nuevo en un momento.",
-    "Não foi possível carregar o item de remover anúncios. Tente novamente em instantes.",
-    "Das Produkt „Werbung entfernen“ konnte nicht geladen werden. Bitte versuche es gleich noch einmal.",
-    "Impossible de charger l'article de suppression des publicités. Réessayez dans un instant.",
-    "Item hapus iklan tidak dapat dimuat. Silakan coba lagi sebentar lagi.",
-    "Không thể tải sản phẩm xóa quảng cáo. Vui lòng thử lại sau giây lát.")
-add("remove_ads_status_purchasing",
-    "Opening the payment screen…", "결제 화면을 여는 중…", "支払い画面を開いています…", "正在開啟付款畫面…",
-    "Abriendo la pantalla de pago…", "Abrindo a tela de pagamento…", "Zahlungsbildschirm wird geöffnet…",
-    "Ouverture de l'écran de paiement…", "Membuka layar pembayaran…", "Đang mở màn hình thanh toán…")
-add("remove_ads_status_pending",
-    "Your payment is pending approval. Ads will disappear once approved.",
-    "결제를 승인하고 있어요. 승인되면 광고가 자동으로 사라져요.",
-    "支払いを承認中です。承認されると広告が自動的に消えます。",
-    "正在等待付款核准，核准後廣告會自動消失。",
-    "Tu pago está pendiente de aprobación. Los anuncios desaparecerán cuando se apruebe.",
-    "Seu pagamento está aguardando aprovação. Os anúncios desaparecerão quando for aprovado.",
-    "Deine Zahlung wartet auf die Freigabe. Nach der Freigabe verschwindet die Werbung automatisch.",
-    "Votre paiement est en attente d'approbation. Les publicités disparaîtront dès qu'il sera approuvé.",
-    "Pembayaran Anda menunggu persetujuan. Iklan akan hilang setelah disetujui.",
-    "Thanh toán của bạn đang chờ duyệt. Quảng cáo sẽ biến mất sau khi được duyệt.")
-add("remove_ads_status_purchased",
-    "Ads removed.", "광고 제거가 완료됐어요.", "広告の削除が完了しました。", "已移除廣告。",
-    "Anuncios quitados.", "Anúncios removidos.", "Werbung entfernt.",
-    "Publicités supprimées.", "Iklan dihapus.", "Đã xóa quảng cáo.")
-add("remove_ads_status_restored",
-    "Purchase restored.", "기존 구매를 복원했어요.", "以前の購入を復元しました。", "已還原先前的購買。",
-    "Compra restaurada.", "Compra restaurada.", "Kauf wiederhergestellt.",
-    "Achat restauré.", "Pembelian dipulihkan.", "Đã khôi phục giao dịch mua.")
-add("remove_ads_status_restore_empty",
-    "No purchase to restore was found.", "복원할 구매 내역이 없어요.", "復元できる購入が見つかりません。",
-    "找不到可還原的購買紀錄。", "No se encontró ninguna compra para restaurar.",
-    "Nenhuma compra encontrada para restaurar.", "Kein Kauf zum Wiederherstellen gefunden.",
-    "Aucun achat à restaurer n'a été trouvé.", "Tidak ada pembelian untuk dipulihkan.",
-    "Không tìm thấy giao dịch mua nào để khôi phục.")
-add("remove_ads_status_canceled",
-    "Purchase canceled.", "결제가 취소됐어요.", "購入がキャンセルされました。", "已取消購買。",
-    "Compra cancelada.", "Compra cancelada.", "Kauf abgebrochen.",
-    "Achat annulé.", "Pembelian dibatalkan.", "Đã hủy giao dịch mua.")
-add("remove_ads_status_failed",
-    "The purchase could not be completed. Please try again shortly.",
-    "결제를 완료하지 못했어요. 잠시 후 다시 시도해 주세요.",
-    "購入を完了できませんでした。しばらくしてから再度お試しください。",
-    "無法完成購買，請稍後再試。",
-    "No se pudo completar la compra. Inténtalo de nuevo en un momento.",
-    "Não foi possível concluir a compra. Tente novamente em instantes.",
-    "Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es gleich noch einmal.",
-    "L'achat n'a pas pu être finalisé. Réessayez dans un instant.",
-    "Pembelian tidak dapat diselesaikan. Silakan coba lagi sebentar lagi.",
-    "Không thể hoàn tất giao dịch mua. Vui lòng thử lại sau giây lát.")
-add("remove_ads_status_already_owned",
-    "You already own this item. Loading your purchase…",
-    "이미 구매한 상품이에요. 구매 내역을 불러오는 중…",
-    "すでに購入済みの商品です。購入履歴を読み込み中…",
-    "您已擁有此商品，正在載入購買紀錄…",
-    "Ya tienes este producto. Cargando tu compra…",
-    "Você já possui este item. Carregando sua compra…",
-    "Du besitzt diesen Artikel bereits. Dein Kauf wird geladen…",
-    "Vous possédez déjà cet article. Chargement de votre achat…",
-    "Anda sudah memiliki item ini. Memuat pembelian Anda…",
-    "Bạn đã sở hữu sản phẩm này. Đang tải giao dịch mua của bạn…")
+# ── 공유 · 개발자의 다른 앱 보기 (Guide Rule 14 · v1.0.2) ────────────────
+add("share_section_title",
+    "Share & more apps", "공유 · 다른 앱", "共有・他のアプリ", "分享與更多應用程式",
+    "Compartir y más apps", "Compartilhar e mais apps", "Teilen & weitere Apps",
+    "Partager et autres applis", "Bagikan & aplikasi lain", "Chia sẻ & ứng dụng khác")
+add("settings_share_title",
+    "Share this app", "앱 공유하기", "アプリを共有", "分享應用程式",
+    "Compartir la app", "Compartilhar o app", "App teilen",
+    "Partager l'application", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+add("settings_share_sub",
+    "Tell a friend about this app", "친구에게 이 앱을 소개해요", "友だちにこのアプリを紹介しましょう", "向朋友介紹這個應用程式",
+    "Recomienda esta app a un amigo", "Indique este app para um amigo", "Empfiehl diese App einem Freund",
+    "Faites découvrir cette appli à un ami", "Perkenalkan aplikasi ini ke teman", "Giới thiệu ứng dụng này với bạn bè")
+add("settings_more_apps_title",
+    "See developer's other apps", "개발자의 다른 앱 보기", "開発者の他のアプリを見る", "查看開發者的其他應用程式",
+    "Ver más apps del desarrollador", "Ver outros apps do desenvolvedor", "Weitere Apps des Entwicklers ansehen",
+    "Voir les autres applis du développeur", "Lihat aplikasi lain dari pengembang", "Xem ứng dụng khác của nhà phát triển")
+add("settings_more_apps_sub",
+    "Browse more apps by the developer", "만든 다른 앱을 둘러봐요", "開発者の他のアプリをのぞいてみましょう", "逛逛開發者的其他作品",
+    "Explora otras apps del desarrollador", "Conheça outros apps do desenvolvedor", "Entdecke weitere Apps des Entwicklers",
+    "Découvrez les autres applis du développeur", "Jelajahi aplikasi lain buatan pengembang", "Khám phá các ứng dụng khác của nhà phát triển")
+add("share_chooser_title",
+    "Share app", "앱 공유하기", "アプリを共有", "分享應用程式",
+    "Compartir app", "Compartilhar app", "App teilen",
+    "Partager l'application", "Bagikan aplikasi", "Chia sẻ ứng dụng")
+add("share_app_desc",
+    "Swipe or use the arrow keys to merge matching tiles and reach 2048.",
+    "스와이프와 방향키로 같은 숫자를 합쳐 2048에 도전하는 간단한 퍼즐 게임이에요.",
+    "スワイプや矢印キーで同じ数字を合わせて 2048 を目指すシンプルなパズルゲームです。",
+    "滑動或使用方向鍵合併相同數字，挑戰 2048 的簡單數字拼圖遊戲。",
+    "Desliza o usa las flechas para combinar números iguales y llegar a 2048.",
+    "Deslize ou use as setas para juntar números iguais e chegar a 2048.",
+    "Wische oder nutze die Pfeiltasten, um gleiche Zahlen zu kombinieren und 2048 zu erreichen.",
+    "Glissez ou utilisez les flèches pour fusionner les mêmes nombres et atteindre 2048.",
+    "Geser atau gunakan tombol panah untuk menggabungkan angka yang sama hingga 2048.",
+    "Vuốt hoặc dùng phím mũi tên để ghép các số giống nhau và đạt 2048.")
+add("share_app_message",
+    "%1$s — %2$s\\n%3$s", "%1$s — %2$s\\n%3$s", "%1$s — %2$s\\n%3$s", "%1$s — %2$s\\n%3$s",
+    "%1$s — %2$s\\n%3$s", "%1$s — %2$s\\n%3$s", "%1$s — %2$s\\n%3$s",
+    "%1$s — %2$s\\n%3$s", "%1$s — %2$s\\n%3$s", "%1$s — %2$s\\n%3$s")
+add("toast_share_failed",
+    "No app available to share with", "공유할 앱을 찾을 수 없어요", "共有できるアプリが見つかりません",
+    "找不到可分享的應用程式", "No hay ninguna app disponible para compartir",
+    "Nenhum app disponível para compartilhar", "Keine App zum Teilen verfügbar",
+    "Aucune appli disponible pour partager", "Tidak ada aplikasi untuk berbagi",
+    "Không có ứng dụng nào để chia sẻ")
 
 # ── 공통 문구(기존 앱 번역 재사용) ─────────────────────────
 for k in [
@@ -429,8 +356,10 @@ for k in [
 UNTRANSLATED = [
     ("privacy_policy_url", "https://jootaanim.github.io/game-2048/privacy-policy.html"),
     ("contact_url", "https://jootaanim.github.io/game-2048/contact.html"),
+    ("play_store_url", "https://play.google.com/store/apps/details?id=com.jootaanim.game2048"),
+    ("developer_apps_url", "https://jootaanim.github.io/"),
     ("admob_banner_unit_id", "ca-app-pub-4656291081553950/4299123336"),
-    ("app_version_label", "v1.0.1"),
+    ("app_version_label", "v1.0.2"),
     ("info_operator_value", "psdus"),
     ("info_email_value", "psdus0331@gmail.com"),
 ]

@@ -4,11 +4,11 @@
 깔끔한 모던 핀테크 스타일 UI, 실행 취소 최대 10회, 진행 상태 자동 저장, 보드 크기 3×3·4×4·5×5,
 보드 크기별 기록, 라이트/다크 테마, 10개 언어, 하단 Google AdMob 배너를 갖추고 있습니다.
 
-> v1.0.1: 인앱 결제 **광고 제거**(`remove_ads`, 1회성 영구 · ₩2,900)를 Google Play Billing 8.3.0으로 추가했습니다. 설정 탭의 `광고 제거` 카드에서 구매·구매 복원이 가능하고, 구매 즉시 배너를 숨긴다. v1.0.0의 2048 엔진·실행 취소 10회·보드 크기별 기록·10개 언어 기능은 그대로입니다.
+> v1.0.2: 설정 탭 **제일 위**에 **`앱 공유하기`**(시스템 공유 시트로 앱 이름·소개·Play 스토어 링크 공유)와 **`개발자의 다른 앱 보기`**(<https://jootaanim.github.io/> 열기) 카드를 추가했습니다(10개 언어, Guide Rule 14). v1.0.1의 인앱 결제(광고 제거 `remove_ads`)는 전면 제거하고 **무료 + Google AdMob 광고 전용**으로 돌아갔습니다. 2048 엔진·실행 취소 10회·보드 크기별 기록·10개 언어 기능은 그대로입니다.
 
 - **앱 이름**: 초간단 2048 (`en` Simple 2048)
 - **패키지명**: `com.jootaanim.game2048`
-- **버전**: v1.0.1 (`versionCode 2`)
+- **버전**: v1.0.2 (`versionCode 3`)
 - **지원 언어**: ko · en(기본) · ja · zh-TW · es · pt-BR · de · fr · id · vi (그 외 언어는 영어 폴백)
 - **웹 페이지**: https://jootaanim.github.io/game-2048/ · [문의하기](https://jootaanim.github.io/game-2048/contact.html) · [개인정보처리방침](https://jootaanim.github.io/game-2048/privacy-policy.html)
 
@@ -22,17 +22,9 @@
 - **게임 오버 감지**: 더 이상 움직일 수 없으면 게임 오버 카드와 점수 표시
 - **진행 상태 자동 저장**: 앱을 닫아도 보드·점수·실행 취소 기록이 남아 이어서 하기
 - **기록 탭**: 보드 크기별 최고 점수, 최고 타일, 플레이 횟수, 2048 클리어 횟수(로컬 저장), 기록 초기화
-- **설정 탭**: 화면 테마(시스템/라이트/다크), 보드 크기(3×3·4×4·5×5), 진동·소리, 앱 언어, **광고 제거(인앱 결제)**, 문의하기 · 앱 정보
-- **광고 제거(인앱 결제 v1.0.1)**: 1회성 비소모성 상품 `remove_ads`(기본 표시가 ₩2,900, Play 연결 시 `formattedPrice` 실시간 사용) 구매 버튼 · **구매 복원** 버튼 · 구매 후 `광고 제거 완료 ✓` 배지
+- **설정 탭**: 맨 위 **`앱 공유하기`**·**`개발자의 다른 앱 보기`** 카드, 화면 테마(시스템/라이트/다크), 보드 크기(3×3·4×4·5×5), 진동·소리, 앱 언어, 문의하기 · 앱 정보
+- **공유 · 개발자 앱(v1.0.2, Rule 14)**: 설정 탭 제일 위 카드의 `앱 공유하기`는 `Intent.ACTION_SEND`(`text/plain`) 시스템 공유 시트로 앱 이름·간단 소개·`https://play.google.com/store/apps/details?id=com.jootaanim.game2048`를 공유하고, `개발자의 다른 앱 보기`는 `Intent.ACTION_VIEW`로 `https://jootaanim.github.io/`를 엽니다. 두 버튼 모두 `ActivityNotFoundException`을 안전하게 처리하며 10개 언어 문자열을 제공합니다. **인앱 결제·유료 기능 없음(무료 + AdMob 광고 전용)**.
 - **문의하기 · 앱 정보**: 헤더 우측 `i` 버튼·설정에서 열기. 운영자 `psdus`, 이메일 `psdus0331@gmail.com` 열기/복사, `contact.html`·`privacy-policy.html` 링크
-
-### 광고 제거 인앱 결제 (v1.0.1)
-
-- Google Play Billing(`billing-ktx:8.3.0`)으로 1회성 영구 `remove_ads` 상품을 구매한다. (Play Console 8.0.0 이상 요구 대응 — `7.1.1`은 사용하지 않는다)
-- 앱 시작·복귀(`onResume`) 때 `queryPurchasesAsync(INAPP)`로 구매 내역을 자동 복원하고, 승인되지 않은 구매는 `acknowledgePurchase`로 즉시 승인한다. `enableAutoServiceReconnection()`으로 연결이 끊겨도 자동 재연결한다.
-- 구매가 확인되면 배너 슬롯을 즉시 `GONE`으로 숨기고(본문이 그만큼 넓어져 여백이 바로 복구된다) 재로드를 막으며, `SharedPreferences("billing_prefs")` 캐시로 오프라인·재시작 뒤에도 광고를 숨긴다. 구매 후에는 **`광고 제거 완료 ✓`** 배지를 보여 준다.
-- 환불·취소로 Play 구매 내역이 사라진 것이 확인되면 광고를 다시 보여 준다. Play 스토어가 없는 에뮬레이터·Robolectric에서는 크래시 없이 안내 문구로 대체한다.
-- 결제 UI는 `res/values/bools.xml`의 `billing_enabled`(스토어용 `true`, 광고 없는 개인용 빌드는 `false`)로 분리한다.
 
 ## 구조
 
@@ -49,12 +41,10 @@
 | `app/src/main/java/com/jootaanim/game2048/Game2048Logic.kt` | 2048 규칙 순수 함수(합치기·이동·게임 오버/승리 감지·새 타일) |
 | `Game2048Store.kt` | 진행 상태·실행 취소 기록·보드 크기별 기록·설정 로컬 저장(SharedPreferences/JSON) |
 | `BoardView.kt` | 보드 커스텀 뷰(타일 그리기, 스와이프 제스처, 합치기/새 타일 애니메이션) |
-| `MainActivity.kt` | 화면 틀·게임 상태·테마/언어·AdMob 배너·광고 제거 결제 연동·키보드 방향키 |
-| `AdFreeStore.kt` | 광고 제거 상태 캐시(SharedPreferences "billing_prefs") |
-| `BillingManager.kt` | Google Play Billing 8.3.0 — remove_ads 구매·복원·승인 |
-| `GameScreen.kt` / `RecordsScreen.kt` / `SettingsScreen.kt` | 게임·기록·설정·문의하기 화면 |
+| `MainActivity.kt` | 화면 틀·게임 상태·테마/언어·AdMob 배너·앱 공유/개발자 앱 열기·키보드 방향키 |
+| `GameScreen.kt` / `RecordsScreen.kt` / `SettingsScreen.kt` | 게임·기록·설정(앱 공유·다른 앱 보기 카드 포함)·문의하기 화면 |
 | `Ui.kt` | 공통 UI 도구(타일 색상·둥근 카드·칩 버튼·플로우 레이아웃) |
-| `app/src/test/...` | Robolectric API 35 테스트(규칙·저장·화면·10개 언어·브랜드 표기 0건·배너 비겹침·인앱 결제·스크린샷) |
+| `app/src/test/...` | Robolectric API 35 테스트(규칙·저장·화면·10개 언어·브랜드 표기 0건·배너 비겹침·Rule 14·스크린샷) |
 | `tools/` | 아이콘·피처 그래픽·문자열·스토어 문구 생성 스크립트 |
 | `docs/` | GitHub Pages(앱 소개·문의하기·개인정보처리방침) |
 
@@ -70,5 +60,5 @@ RELEASE_SIGNING_PROPERTIES=/path/to/keystore.properties ./gradlew assembleReleas
 
 ## 개인정보
 
-게임 진행 상태·기록·설정은 기기 내부에만 저장되며 서버로 전송하지 않습니다. 하단에는 Google AdMob 배너 광고가 게재되며, 인앱 결제(광고 제거)를 구매하면 배너가 표시되지 않습니다. 결제는 Google Play가 처리하고 앱은 구매 여부와 구매 토큰만 기기에 저장합니다.
+게임 진행 상태·기록·설정은 기기 내부에만 저장되며 서버로 전송하지 않습니다. 하단에는 Google AdMob 배너 광고가 게재되며, 인앱 결제나 유료 기능은 없습니다.
 자세한 내용은 [개인정보처리방침](https://jootaanim.github.io/game-2048/privacy-policy.html)을 참고하세요.
