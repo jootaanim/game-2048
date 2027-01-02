@@ -33,6 +33,7 @@
 - 하단 탭: `게임` / `기록` / `설정`
 - AdMob(psdus0331@gmail.com): 앱 **Simple 2048** `ca-app-pub-4656291081553950~4791124101`, 배너 `banner_main` `ca-app-pub-4656291081553950/4299123336`
   - 디버그 빌드는 Google 공식 테스트 ID(앱 `ca-app-pub-3940256099942544~3347511713` / 배너 `ca-app-pub-3940256099942544/6300978111`)를 사용합니다.
+  - 광고는 전체이용가(G 등급) 상한으로 요청합니다 — `MobileAds.initialize` 직전에 `RequestConfiguration.setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)`를 적용해 18세 이상 성인·도박·주류·선정적 광고를 차단합니다(가이드 13번).
 
 ## 소스
 

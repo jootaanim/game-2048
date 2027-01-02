@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
+import com.google.android.gms.ads.RequestConfiguration
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -318,6 +319,29 @@ class Rule14Test {
             assertTrue("$d has rule14 keys", k.containsAll(rule14Keys))
             assertEquals("$d same keys as default", translatable, k)
         }
+    }
+
+    // ───────────── 가이드 13번: 18세 이상 성인 광고 제외 (G 등급 상한) ─────────────
+
+    @Test
+    fun adRequestConfiguration_capsAdsAtGContentRating_andIsSetBeforeInitialize() {
+        val act = launch()
+        val config = act.adRequestConfiguration()
+        assertEquals(RequestConfiguration.MAX_AD_CONTENT_RATING_G, config.maxAdContentRating)
+        assertEquals("G", config.maxAdContentRating)
+
+        // MainActivity 소스에서 setRequestConfiguration 이 MobileAds.initialize 보다 먼저 호출된다.
+        val src = File(projectRoot(), "app/src/main/java/com/jootaanim/game2048/MainActivity.kt")
+            .readText(Charsets.UTF_8)
+        val setIdx = src.indexOf("MobileAds.setRequestConfiguration(")
+        val initIdx = src.indexOf("MobileAds.initialize(")
+        assertTrue("RequestConfiguration 호출이 있다", setIdx >= 0)
+        assertTrue("MobileAds.initialize 호출이 있다", initIdx >= 0)
+        assertTrue("setRequestConfiguration 이 initialize 직전에 호출된다", setIdx < initIdx)
+        // setRequestConfiguration 호출 뒤에 바로 initialize 가 이어진다(사이에 다른 초기화 없음)
+        val between = src.substring(setIdx, initIdx)
+        assertTrue("setRequestConfiguration → initialize 순서", between.contains("adRequestConfiguration()"))
+        assertTrue("G 등급 상한", config.maxAdContentRating == RequestConfiguration.MAX_AD_CONTENT_RATING_G)
     }
 
     // ───────────── 금지 브랜드명 0건 ─────────────
