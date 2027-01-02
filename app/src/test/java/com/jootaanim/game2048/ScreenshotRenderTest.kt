@@ -26,8 +26,8 @@ import java.io.FileOutputStream
 
 /**
  * Robolectric API 35 · 1080×1920(360×640dp xxhdpi)에서 스토어용 스크린샷 4장을 광고 없이 렌더해 PNG 로 저장한다.
- * v1.0.2: 설정 화면 맨 위에 `앱 공유하기` · `개발자의 다른 앱 보기` 카드가 보인다(Rule 14).
- * 저장 위치: downloads/game-2048-store-v1.0.2/
+ * v1.0.3: 설정 화면은 제목만 봐도 아는 항목의 회색 부제를 뺀 간결한 구성이다(Rule 16).
+ * 저장 위치: downloads/game-2048-store-v1.0.3/
  *  - 01_play_light.png · 02_play_dark.png · 03_stats.png · 04_settings.png
  */
 @RunWith(RobolectricTestRunner::class)
@@ -50,7 +50,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/game-2048-store-v1.0.2")
+                File("/workspace/downloads/game-2048-store-v1.0.3")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )

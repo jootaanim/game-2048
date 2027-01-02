@@ -515,7 +515,7 @@ class MainActivityTest {
         clickTag(act, "tab_settings")
         assertNotNull(findTag(act.window.decorView, "settings_screen"))
         assertEquals("설정", textOf(act, "settings_title"))
-        assertEquals("v1.0.2", textOf(act, "app_version"))
+        assertEquals("v1.0.3", textOf(act, "app_version"))
         assertTrue((requireTag(act, "local_only_notice") as TextView).text.contains("이 기기에만 저장"))
         assertTrue((requireTag(act, "admob_notice") as TextView).text.contains("Google AdMob"))
 
@@ -586,7 +586,7 @@ class MainActivityTest {
         assertEquals("문의하기 · 앱 정보", textOf(act, "info_title"))
         assertEquals("psdus", textOf(act, "info_operator"))
         assertEquals("psdus0331@gmail.com", textOf(act, "info_email"))
-        assertEquals("v1.0.2", textOf(act, "app_version"))
+        assertEquals("v1.0.3", textOf(act, "app_version"))
 
         // 이메일 복사
         clickTag(act, "btn_email_copy")

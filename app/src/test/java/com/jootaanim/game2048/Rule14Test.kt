@@ -410,10 +410,10 @@ class Rule14Test {
         assertFalse(File(root, "app/src/main/res/values/bools.xml").exists())
         assertFalse(File(root, "app/src/test/java/com/jootaanim/game2048/BillingTest.kt").exists())
 
-        // 버전 v1.0.2 (versionCode 3)
-        assertEquals("1.0.2", BuildConfig.VERSION_NAME)
-        assertEquals(3, BuildConfig.VERSION_CODE)
-        assertEquals("v1.0.2", ctx.getString(R.string.app_version_label))
+        // 버전 v1.0.3 (versionCode 4)
+        assertEquals("1.0.3", BuildConfig.VERSION_NAME)
+        assertEquals(4, BuildConfig.VERSION_CODE)
+        assertEquals("v1.0.3", ctx.getString(R.string.app_version_label))
 
         // AdMob ID·패키지명 유지 (릴리스 광고 단위는 main 리소스에, debug 변형은 테스트 ID로 덮어쓴다)
         val mainStrings = File(root, "app/src/main/res/values/strings.xml").readText(Charsets.UTF_8)

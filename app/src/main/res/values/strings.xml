@@ -95,7 +95,7 @@
     <string name="play_store_url" translatable="false">https://play.google.com/store/apps/details?id=com.jootaanim.game2048</string>
     <string name="developer_apps_url" translatable="false">https://jootaanim.github.io/</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/4299123336</string>
-    <string name="app_version_label" translatable="false">v1.0.2</string>
+    <string name="app_version_label" translatable="false">v1.0.3</string>
     <string name="info_operator_value" translatable="false">psdus</string>
     <string name="info_email_value" translatable="false">psdus0331@gmail.com</string>
 </resources>

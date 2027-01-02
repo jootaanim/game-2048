@@ -197,7 +197,7 @@ class BrandingAndLocaleTest {
                 assertTrue("non-blank $tag id=$id", c.getString(id).isNotBlank())
             }
             // 번역되면 안 되는 값
-            assertEquals("v1.0.2", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.3", c.getString(R.string.app_version_label))
             assertEquals("psdus", c.getString(R.string.info_operator_value))
             assertEquals("psdus0331@gmail.com", c.getString(R.string.info_email_value))
             assertEquals("https://jootaanim.github.io/game-2048/privacy-policy.html", c.getString(R.string.privacy_policy_url))
@@ -368,6 +368,6 @@ class BrandingAndLocaleTest {
         assertTrue("디버그 테스트 배너 단위 ID", debugStrings.contains("ca-app-pub-3940256099942544/6300978111"))
         // 패키지명·버전
         assertEquals("com.jootaanim.game2048", ctx.packageName)
-        assertEquals("1.0.2", ctx.getString(R.string.app_version_label).removePrefix("v"))
+        assertEquals("1.0.3", ctx.getString(R.string.app_version_label).removePrefix("v"))
     }
 }

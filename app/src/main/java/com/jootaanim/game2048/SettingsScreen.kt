@@ -20,13 +20,7 @@ internal fun MainActivity.buildSettingsScreen(): View {
         setPadding(dp(16f), dp(14f), dp(16f), dp(24f))
     }
     col.addView(buildHeader(getString(R.string.tab_settings), "settings_title"), matchWrap())
-    col.addView(
-        styledText(getString(R.string.settings_subtitle), 12.5f, col(R.color.text_secondary)).apply {
-            tag = "settings_subtitle"
-            setPadding(dp(2f), dp(2f), 0, 0)
-        },
-        matchWrap(),
-    )
+    // Guide Rule 16 — 제목만 봐도 아는 항목(상단 부제·공유·문의/개인정보 행)에는 회색 설명 문구를 넣지 않는다.
     // Guide Rule 14 — `앱 공유하기` · `개발자의 다른 앱 보기` 카드를 설정 탭 제일 위에 배치한다.
     col.addView(buildShareCard(), matchWrap().apply { topMargin = dp(12f) })
     col.addView(themeCard(), matchWrap().apply { topMargin = dp(10f) })
@@ -44,7 +38,7 @@ private fun MainActivity.buildShareCard(): View {
     card.addView(
         linkRow(
             getString(R.string.settings_share_title),
-            getString(R.string.settings_share_sub),
+            null,
             "btn_share_app",
         ) { shareApp() },
         matchWrap().apply { topMargin = dp(8f) },
@@ -53,7 +47,7 @@ private fun MainActivity.buildShareCard(): View {
     card.addView(
         linkRow(
             getString(R.string.settings_more_apps_title),
-            getString(R.string.settings_more_apps_sub),
+            null,
             "btn_more_apps",
         ) { openDeveloperApps() },
         matchWrap(),
@@ -92,7 +86,7 @@ private fun MainActivity.cardDivider(): View = View(this).apply {
 
 private fun MainActivity.linkRow(
     title: String,
-    sub: String,
+    sub: String?,
     tag: String,
     onClick: () -> Unit,
 ): View {
@@ -107,13 +101,16 @@ private fun MainActivity.linkRow(
     }
     val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     texts.addView(styledText(title, 14.5f, col(R.color.text_primary), bold = true))
-    texts.addView(
-        styledText(sub, 11.5f, col(R.color.text_muted)).apply {
-            setPadding(0, dp(3f), 0, 0)
-            maxLines = 2
-            ellipsize = TextUtils.TruncateAt.END
-        },
-    )
+    // Guide Rule 16 — 부제가 없는 행은 설명 줄 자체를 만들지 않아 행 높이와 간격이 자연스럽게 정리된다.
+    if (!sub.isNullOrBlank()) {
+        texts.addView(
+            styledText(sub, 11.5f, col(R.color.text_muted)).apply {
+                setPadding(0, dp(3f), 0, 0)
+                maxLines = 2
+                ellipsize = TextUtils.TruncateAt.END
+            },
+        )
+    }
     row.addView(texts, LinearLayout.LayoutParams(0, WRAP, 1f))
     row.addView(
         styledText("›", 18f, col(R.color.text_muted), bold = true),
@@ -295,12 +292,12 @@ private fun MainActivity.aboutCard(): View {
     )
     card.addView(cardDivider())
     card.addView(
-        linkRow(getString(R.string.row_contact), getString(R.string.row_contact_sub), "btn_contact_row") { openContactPage() },
+        linkRow(getString(R.string.row_contact), null, "btn_contact_row") { openContactPage() },
         matchWrap(),
     )
     card.addView(cardDivider())
     card.addView(
-        linkRow(getString(R.string.row_privacy), getString(R.string.row_privacy_sub), "btn_privacy_row") { openPrivacyPolicy() },
+        linkRow(getString(R.string.row_privacy), null, "btn_privacy_row") { openPrivacyPolicy() },
         matchWrap(),
     )
     card.addView(cardDivider())
@@ -386,7 +383,7 @@ internal fun MainActivity.buildInfoScreen(): View {
 
     contact.addView(cardDivider())
     contact.addView(
-        linkRow(getString(R.string.row_contact), getString(R.string.row_contact_sub), "btn_contact_open") { openContactPage() },
+        linkRow(getString(R.string.row_contact), null, "btn_contact_open") { openContactPage() },
         matchWrap(),
     )
     col.addView(contact, matchWrap().apply { topMargin = dp(12f) })
@@ -399,7 +396,7 @@ internal fun MainActivity.buildInfoScreen(): View {
     )
     about.addView(cardDivider())
     about.addView(
-        linkRow(getString(R.string.row_privacy), getString(R.string.row_privacy_sub), "btn_privacy_open") { openPrivacyPolicy() },
+        linkRow(getString(R.string.row_privacy), null, "btn_privacy_open") { openPrivacyPolicy() },
         matchWrap(),
     )
     about.addView(cardDivider())

@@ -359,7 +359,7 @@ UNTRANSLATED = [
     ("play_store_url", "https://play.google.com/store/apps/details?id=com.jootaanim.game2048"),
     ("developer_apps_url", "https://jootaanim.github.io/"),
     ("admob_banner_unit_id", "ca-app-pub-4656291081553950/4299123336"),
-    ("app_version_label", "v1.0.2"),
+    ("app_version_label", "v1.0.3"),
     ("info_operator_value", "psdus"),
     ("info_email_value", "psdus0331@gmail.com"),
 ]
